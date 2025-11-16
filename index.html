@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h2>Multi-Agent ADK Chat</h2>
+<input id="msg" placeholder="Say something..." />
+<button onclick="send()">Send</button>
+<pre id="out"></pre>
+
+<script>
+let userId = null;
+
+async function send() {
+    const message = document.getElementById("msg").value;
+    const res = await fetch("http://127.0.0.1:8000/chat",
+  { method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({user_id:"test", message:"hello"})
+})
+
+    const data = await res.json();
+    userId = data.user_id;
+    document.getElementById("out").textContent +=
+        `\nYou: ${message}\nBot: ${data.response.output}`;
+}
+</script>
+</body>
+</html>
